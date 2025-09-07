@@ -1,25 +1,52 @@
-import logo from './logo.svg';
-import './App.css';
+// import React from "react";
+// import Movies from "./components/movies";
+// import Theaters from "./components/Theater";
+// import Halls from "./components/Halls";
+// import Shows from "./components/Shows";
+// import BookSeats from "./components/BookSeats";
 
-function App() {
+// function App() {
+//   return (
+//     <div className="App">
+//       <h1>Movie Ticket Booking</h1>
+//       <Movies />
+//       <Theaters />
+//       <Halls />
+//       <Shows />
+//       <BookSeats />
+//     </div>
+//   );
+// }
+
+// export default App;
+
+
+
+
+import React from "react";
+import { Routes, Route } from "react-router-dom";
+import Navbar from "./components/navbar";
+import Movies from "./components/movies";
+import Theaters from "./components/Theater";
+import Halls from "./components/Halls";
+import Shows from "./components/Shows";
+import Bookings from "./components/BookSeats";
+import HomePage from "./pages/home";
+
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="min-h-screen flex flex-col">
+      <Navbar />
+      <main className="flex-1 p-6">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/movies" element={<Movies />} />
+          <Route path="/theaters" element={<Theaters />} />
+          <Route path="/halls" element={<Halls />} />
+          <Route path="/shows" element={<Shows />} />
+          <Route path="/bookings" element={<Bookings />} />
+        </Routes>
+      </main>
     </div>
   );
 }
-
-export default App;
